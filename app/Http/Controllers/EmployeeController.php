@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use Illuminate\Http\Request;
+use App\Models\Department;
 
 class EmployeeController extends Controller
 {
@@ -16,7 +17,9 @@ class EmployeeController extends Controller
 
     public function create()
     {
-        return view('employees.create');
+    $departments = Department::orderBy('department_name')->get();
+
+    return view('employees.create', compact('departments'));
     }
 
     public function store(Request $request)
@@ -27,7 +30,7 @@ class EmployeeController extends Controller
             'last_name'   => 'required',
             'email'       => 'required|email|unique:employees',
             'password'    => 'required|min:6',
-            'department'  => 'required',
+            'department_id' => 'required|exists:departments,id',
             'position'    => 'required',
         ]);
 
@@ -37,7 +40,7 @@ class EmployeeController extends Controller
             'last_name'   => $request->last_name,
             'email'       => $request->email,
             'password'    => bcrypt($request->password),
-            'department'  => $request->department,
+            'department_id' => $request->department_id,
             'position'    => $request->position,
         ]);
 
@@ -47,31 +50,33 @@ class EmployeeController extends Controller
 
     public function edit(Employee $employee)
     {
-        return view('employees.edit', compact('employee'));
+        $departments = Department::orderBy('department_name')->get();
+
+        return view('employees.edit', compact('employee', 'departments'));
     }
 
     public function update(Request $request, Employee $employee)
-{
+    {   
     $request->validate([
         'employee_id' => 'required|unique:employees,employee_id,' . $employee->id,
         'first_name'  => 'required',
         'last_name'   => 'required',
         'email'       => 'required|email|unique:employees,email,' . $employee->id,
-        'department'  => 'required',
+        'department_id' => 'required|exists:departments,id',
         'position'    => 'required',
     ]);
 
     $employee->update([
-        'employee_id' => $request->employee_id,
+        'employee_id' => $request->employee_id,     
         'first_name'  => $request->first_name,
         'last_name'   => $request->last_name,
         'email'       => $request->email,
-        'department'  => $request->department,
+        'department_id' => $request->department_id,
         'position'    => $request->position,
     ]);
 
-    return redirect('/employees')
-        ->with('success', 'Employee updated successfully!');
+        return redirect('/employees')
+            ->with('success', 'Employee updated successfully!');
     } 
     
     

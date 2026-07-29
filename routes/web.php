@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Models\Employee;
 use Illuminate\Http\Request;
+use App\Http\Controllers\DepartmentController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -41,3 +42,6 @@ Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy'])
     ->middleware('employee.auth');
 
 
+    // Department routes //
+
+Route::resource('departments', DepartmentController::class);

@@ -1,69 +1,151 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Employee Dashboard</title>
+@extends('layouts.app')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+@section('title', 'Dashboard')
 
-<body class="bg-light">
+@section('content')
 
-<div class="container mt-5">
+<h2>Employee Dashboard</h2>
 
-    <h2>Employee Dashboard</h2>
+<p class="text-muted">
+    Human Resource Information System
+</p>
 
-    <h5 class="mt-3">
-        Welcome,
-        <strong>{{ session('employee_name') }}</strong> 👋
-    </h5>
+<hr>
 
-    <hr>
+<div class="row">
 
-    <div class="row mt-4">
+<div class="col-md-4 mb-4">
 
-        <div class="col-md-3">
-            <div class="card shadow">
-                <div class="card-body text-center">
-                    <h5>Employees</h5>
-                    <h2>10</h2>
+    <div class="card shadow-1g border-0 rounded-4 h-100">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h6 class="text-muted">
+                        Employees
+                    </h6>
+
+                    <h1 class="fw-bold">
+                        {{ $employeeCount }}
+                    </h1>
+
+                    <small class="text-secondary">
+                        Total Employees
+                    </small>
+
                 </div>
-            </div>
-        </div>
 
-        <div class="col-md-3">
-            <div class="card shadow">
-                <div class="card-body text-center">
-                    <h5>Departments</h5>
-                    <h2>4</h2>
+                
+
+                <div>
+
+                    <i class="bi bi-people-fill text-primary"
+                       style="font-size:60px;">
+                    </i>
+
                 </div>
+
             </div>
+
         </div>
-
-        <div class="col-md-3">
-            <div class="card shadow">
-                <div class="card-body text-center">
-                    <h5>Attendance</h5>
-                    <h2>Today</h2>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="mt-5">
-
-        <form action="/logout" method="POST">
-            @csrf
-
-            <button class="btn btn-danger">
-                Logout
-            </button>
-
-        </form>
 
     </div>
 
 </div>
 
-</body>
-</html> 
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow-1g border-0 rounded-4 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h6 class="text-muted">
+                            Departments
+                        </h6>
+
+                        <h1 class="fw-bold">
+                            {{ $departmentCount }}
+                        </h1>
+
+                        <small class="text-secondary">
+                            Active Departments
+                        </small>
+
+                    </div>
+                    
+                    <div>
+
+                        <i class="bi bi-building text-success"
+                            style="font-size:60px;">
+                        </i>
+                    
+                    </div>
+                
+                </div>
+            
+            </div>
+        
+        </div>
+    
+    </div>                
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-1g border-0 rounded-4 h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+                                Attendance
+                            </h6>
+
+                            <h1 class="fw-bold">
+                                Today
+                            </h1>
+
+                            <small class="text-secondary">
+                                Check-in Status/Comming Soon..
+                            </small>
+
+                            </div>
+
+                            <div>
+
+                                <i class="bi bi-calendar-check-fill text-warning"
+                                    style="font-size:60px;">
+                                </i>
+
+                            </div>
+                                
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+<div class="mt-4">
+
+    <a href="/employees" class="btn btn-primary">
+        <i class="bi bi-people-fill"></i>
+        Manage Employees
+    </a>
+
+</div>
+
+@endsection

@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Employees</title>
+@extends('layouts.app')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+@section('title', 'Employees')
 
-<body class="bg-light">
+@section('content')
 
 <div class="container mt-5">
 
@@ -55,7 +51,7 @@
                 <td>{{ $employee->employee_id }}</td>
                 <td>{{ $employee->first_name }} {{ $employee->last_name }}</td>
                 <td>{{ $employee->email }}</td>
-                <td>{{ $employee->department }}</td>
+                <td>{{ $employee->department?->department_name }}</td>
                 <td>{{ $employee->position }}</td>
 
                 <td>
@@ -93,8 +89,4 @@
 
 </div>
 
-</body>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</html>
+@endsection

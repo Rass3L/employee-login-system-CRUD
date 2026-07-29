@@ -12,11 +12,16 @@ class Employee extends Model
         'last_name',
         'email',
         'password',
-        'department',
+        'department_id',
         'position',
     ];
 
     protected $hidden = [
         'password',
     ];
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
+    }
 }
