@@ -31,7 +31,10 @@
 
         <div class="card-body">
 
-            <form action="/employees" method="POST">
+            <form action="{{ route('employees.store') }}" 
+                method="POST"
+                enctype="multipart/form-data">
+
                 @csrf
 
                 <div class="mb-3">
@@ -41,6 +44,20 @@
                         name="employee_id"
                         class="form-control"
                         value="{{ old('employee_id') }}"> 
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Profile Picture
+                    </label>
+
+                    <input
+                        type="file"
+                        name="profile_image"
+                        class="form-control"
+                        accept="image/*">
 
                 </div>
 
@@ -112,6 +129,30 @@
                         name="position"
                         class="form-control"
                         value="{{ old('position') }}">
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Status
+                    </label>
+
+                    <select name="status" class="form-select">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                        <option value="Resigned">
+                            Resigned
+                        </option>
+
+                    </select>
+
                 </div>
 
                 <button type="submit" class="btn btn-success">

@@ -30,7 +30,9 @@
 
         <div class="card-body">
 
-            <form action="/employees/{{ $employee->id }}" method="POST">
+            <form action="{{ route('employees.update', $employee->id) }}"
+                method="POST"
+                enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
@@ -42,6 +44,29 @@
                         class="form-control"
                         value="{{ $employee->employee_id }}"
                     >
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Profile Picture
+                    </label>
+
+                    <input
+                        type="file"
+                        name="profile_image"
+                        class="form-control"
+                        accept="image/*">
+
+                    @if($employee->profile_image)
+
+                        <img
+                            src="{{ asset('storage/'.$employee->profile_image) }}"
+                            class="rounded-circle mt-3"
+                            style="width:120px;height:120px;object-fit:cover;">
+
+                    @endif
+
                 </div>
 
                 <div class="mb-3">

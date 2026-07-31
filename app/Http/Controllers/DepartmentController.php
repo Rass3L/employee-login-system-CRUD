@@ -12,7 +12,7 @@ class DepartmentController extends Controller
      */
     public function index()
     {
-        $departments = Department::latest()->get();
+        $departments = Department::orderBy('id', 'asc')->get();
 
         return view('departments.index', compact('departments'));
     }

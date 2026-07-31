@@ -11,10 +11,10 @@ class EmployeeSeeder extends Seeder
     public function run(): void
     {
         Employee::create([
-            'employee_id' => 'admin1',
-            'first_name' => 'Marc Rassel',
-            'last_name' => 'De Las Alas',
-            'email' => 'marc@example.com',
+            'employee_id' => 'it-admin',
+            'first_name' => 'IT',
+            'last_name' => 'Administrator',
+            'email' => 'it.admin@example.com',
             'password' => Hash::make('123456789'),
             'department' => 'IT',
             'position' => 'Programmer',

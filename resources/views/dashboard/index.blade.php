@@ -4,33 +4,54 @@
 
 @section('content')
 
-<h2>Employee Dashboard</h2>
+<!-- Welcome Section -->
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-<p class="text-muted">
-    Human Resource Information System
-</p>
+    <div>
 
-<hr>
+        <h2 class="fw-bold mb-1">
+            Good Morning, {{ session('employee_name') }} 👋
+        </h2>
 
-<div class="row">
+        <p class="text-muted mb-0">
+            Welcome back! Here's what's happening today.
+        </p>
 
-<div class="col-md-4 mb-4">
+    </div>
 
-    <div class="card shadow-1g border-0 rounded-4 h-100">
+    <div class="text-end">
 
-        <div class="card-body">
+        <small class="text-muted">
+            Today
+        </small>
 
-            <div class="d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0">
+            {{ now()->format('F d, Y') }}
+        </h5>
+
+    </div>
+
+</div>
+
+<!-- Statistics -->
+<div class="row g-4">
+
+    <!-- Employees -->
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card border-0 shadow-lg rounded-4 h-100">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
 
                 <div>
 
-                    <h6 class="text-muted">
+                    <h6 class="text-muted mb-2">
                         Employees
                     </h6>
 
-                    <h1 class="fw-bold">
+                    <h2 class="fw-bold">
                         {{ $employeeCount }}
-                    </h1>
+                    </h2>
 
                     <small class="text-secondary">
                         Total Employees
@@ -38,13 +59,114 @@
 
                 </div>
 
-                
+                <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+
+                    <i class="bi bi-people-fill text-primary fs-2"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Departments -->
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card border-0 shadow-lg rounded-4 h-100">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
 
                 <div>
 
-                    <i class="bi bi-people-fill text-primary"
-                       style="font-size:60px;">
-                    </i>
+                    <h6 class="text-muted mb-2">
+                        Departments
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        {{ $departmentCount }}
+                    </h2>
+
+                    <small class="text-secondary">
+                        Active Departments
+                    </small>
+
+                </div>
+
+                <div class="bg-success bg-opacity-10 rounded-circle p-3">
+
+                    <i class="bi bi-building-fill text-success fs-2"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Messages -->
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card border-0 shadow-lg rounded-4 h-100">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h6 class="text-muted mb-2">
+                        IT Tickets
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        0
+                    </h2>
+
+                    <small class="text-secondary">
+                        Open Requests
+                    </small>
+
+                </div>
+
+                <div class="bg-info bg-opacity-10 rounded-circle p-3">
+
+                    <i class="bi bi-chat-dots-fill text-info fs-2"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Notifications -->
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card border-0 shadow-lg rounded-4 h-100">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h6 class="text-muted mb-2">
+                        Notifications
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        0
+                    </h2>
+
+                    <small class="text-secondary">
+                        New Alerts
+                    </small>
+
+                </div>
+
+                <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+
+                    <i class="bi bi-bell-fill text-warning fs-2"></i>
 
                 </div>
 
@@ -56,95 +178,134 @@
 
 </div>
 
-    <div class="col-md-4 mb-4">
+<!-- Quick Actions -->
+<div class="card border-0 shadow-lg rounded-4 mt-5">
 
-        <div class="card shadow-1g border-0 rounded-4 h-100">
+    <div class="card-body">
 
-            <div class="card-body">
+        <h4 class="fw-bold mb-4">
 
-                <div class="d-flex justify-content-between align-items-center">
+            Quick Actions
 
-                    <div>
+        </h4>
 
-                        <h6 class="text-muted">
-                            Departments
-                        </h6>
+        <div class="row g-3">
 
-                        <h1 class="fw-bold">
-                            {{ $departmentCount }}
-                        </h1>
+            <div class="col-md-4">
 
-                        <small class="text-secondary">
-                            Active Departments
-                        </small>
+                <a href="/employees/create"
+                   class="btn btn-primary w-100 py-3 rounded-3">
 
-                    </div>
-                    
-                    <div>
+                    <i class="bi bi-person-plus-fill me-2"></i>
 
-                        <i class="bi bi-building text-success"
-                            style="font-size:60px;">
-                        </i>
-                    
-                    </div>
-                
-                </div>
+                    Add Employee
+
+                </a>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <a href="/departments/create"
+                   class="btn btn-success w-100 py-3 rounded-3">
+
+                    <i class="bi bi-building-add me-2"></i>
+
+                    Add Department
+
+                </a>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <button class="btn btn-dark w-100 py-3 rounded-3">
+
+                    <i class="bi bi-chat-dots-fill me-2"></i>
+
+                    Open IT Help Desk
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Recent Employees -->
+<div class="card border-0 shadow-lg rounded-4 mt-4">
+
+    <div class="card-body">
+
+        <h4 class="fw-bold mb-4">
+
+            Recent Employees
+
+        </h4>
+
+        @forelse($recentEmployees as $employee)
+
+        <div class="d-flex align-items-center mb-4">
+
+        <div class="rounded-circle bg-primary text-white fw-bold
+                    d-flex justify-content-center align-items-center me-3"
+            style="width:50px; height:50px;">
+
+            {{ strtoupper(substr($employee->first_name,0,1)) }}
+            {{ strtoupper(substr($employee->last_name,0,1)) }}
+
+        </div>
+
+        <div class="flex-grow-1">
+
+            <div class="fw-bold">
+
+                {{ $employee->first_name }}
+                {{ $employee->last_name }}
+
+            </div>
+
+            <small class="text-muted" d-block>
+
+                {{  $employee->email }}
+
+            </small>
             
-            </div>
-        
-        </div>
-    
-    </div>                
+            <span class="badge bg-success-subtle text-success mt-2">
 
-        <div class="col-md-4 mb-4">
+                {{ $employee->department?->department_name }}
 
-            <div class="card shadow-1g border-0 rounded-4 h-100">
+            </span>
 
-                <div class="card-body">
+            <small class="text-muted d-block mt-2">
 
-                    <div class="d-flex justify-content-between align-items-center">
+                {{ $employee->position }}
 
-                        <div>
-
-                            <h6 class="text-muted">
-                                Attendance
-                            </h6>
-
-                            <h1 class="fw-bold">
-                                Today
-                            </h1>
-
-                            <small class="text-secondary">
-                                Check-in Status/Comming Soon..
-                            </small>
-
-                            </div>
-
-                            <div>
-
-                                <i class="bi bi-calendar-check-fill text-warning"
-                                    style="font-size:60px;">
-                                </i>
-
-                            </div>
-                                
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+            </small>
         </div>
 
+</div>
 
-<div class="mt-4">
+@empty
 
-    <a href="/employees" class="btn btn-primary">
-        <i class="bi bi-people-fill"></i>
-        Manage Employees
-    </a>
+<div class="text-center py-4">
+
+    <i class="bi bi-person-x fs-1 text-secondary"></i>
+
+    <p class="text-muted mt-3 mb-0">
+
+        No employees found.
+
+    </p>
+
+</div>
+
+@endforelse
+
+    </div>
 
 </div>
 
