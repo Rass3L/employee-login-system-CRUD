@@ -16,7 +16,7 @@ class EmployeeSeeder extends Seeder
             'last_name' => 'Administrator',
             'email' => 'it.admin@example.com',
             'password' => Hash::make('123456789'),
-            'department' => 'IT',
+            'department_id' => 1,
             'position' => 'Programmer',
         ]);
     }

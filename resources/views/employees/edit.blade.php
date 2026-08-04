@@ -24,8 +24,8 @@
                         @endforeach
 
                     </ul>
-            <   /div>
-            @endif
+                </div>
+                @endif
         </div>
 
         <div class="card-body">
@@ -135,25 +135,80 @@
                         class="form-control"
                         value="{{ $employee->position }}"
                     >
-                </div>
+                </div>  
 
-                <button type="submit" class="btn btn-primary">
-                    Update Employee
-                </button>
+               <div class="mb-3">
+    <label>Status</label>
 
-                <a href="/employees" class="btn btn-secondary">
-                    Cancel
-                </a>
+    <select name="status" class="form-select">
 
-            </form>
+        <option value="Active"
+            {{ old('status', $employee->status) == 'Active' ? 'selected' : '' }}>
+            Active
+        </option>
 
-        </div>
+        <option value="Inactive"
+            {{ old('status', $employee->status) == 'Inactive' ? 'selected' : '' }}>
+            Inactive
+        </option>
 
-    </div>
+        <option value="Resigned"
+            {{ old('status', $employee->status) == 'Resigned' ? 'selected' : '' }}>
+            Resigned
+        </option>
+
+    </select>
+</div>
+
+
+<div class="d-flex gap-3 mt-4">
+
+    <button type="submit" 
+        class="btn btn-primary px-4 py-2 rounded-3 shadow-sm action-btn">
+
+        <i class="bi bi-check-circle"></i>
+        Update Employee
+
+    </button>
+
+
+    <a href="/employees" 
+        class="btn btn-secondary px-4 py-2 rounded-3 shadow-sm action-btn">
+
+        <i class="bi bi-x-circle"></i>
+        Cancel
+
+    </a>
 
 </div>
 
-</body>
-</html>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+<style>
+
+.action-btn {
+    transition: all 0.25s ease;
+    font-weight: 600;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.action-btn:active {
+    transform: scale(0.96);
+}
+
+</style>
+
 
 @endsection
